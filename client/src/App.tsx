@@ -1,29 +1,27 @@
-import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
-import Home from "@/pages/home";
+import { Routes, Route, Link } from "react-router-dom";
+import SessionsList from "./pages/SessionsList";
+import SessionNew from "./pages/SessionNew";
+import SessionDetail from "./pages/SessionDetail";
+import SampleEdit from "./pages/SampleEdit";
+import SampleReveal from "./pages/SampleReveal";
 
-function Router() {
+export default function App() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
+    <div className="container">
+      <header className="header">
+        <Link to="/" className="title">Blind Tasting Memo</Link>
+        <nav className="nav">
+          <Link to="/sessions/new" className="btn">＋ 新規</Link>
+        </nav>
+      </header>
+
+      <Routes>
+        <Route path="/" element={<SessionsList />} />
+        <Route path="/sessions/new" element={<SessionNew />} />
+        <Route path="/sessions/:id" element={<SessionDetail />} />
+        <Route path="/sessions/:id/samples/:num" element={<SampleEdit />} />
+        <Route path="/sessions/:id/samples/:num/reveal" element={<SampleReveal />} />
+      </Routes>
+    </div>
   );
 }
-
-function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider delayDuration={300}>
-        <Router />
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
-  );
-}
-
-export default App;
